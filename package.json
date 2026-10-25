@@ -5,6 +5,7 @@
   "main": "ImprovedNoise.js",
   "dependencies": {
     "@amplitude/unified": "^1.1.22",
+    "@heycatch/sdk": "^0.8.3",
     "ansi-regex": "^6.2.2",
     "ansi-styles": "^6.2.3",
     "chromium-bidi": "^16.0.1",
@@ -33,6 +34,7 @@
   "scripts": {
     "build": "esbuild analytics.js --bundle --minify --outfile=analytics.bundled.js",
     "watch": "esbuild analytics.js --bundle --outfile=analytics.bundled.js --watch",
+    "build:heycatch": "esbuild heycatch.js --bundle --minify --outfile=heycatch.bundled.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

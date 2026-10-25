@@ -69,6 +69,8 @@ for p in PAGES:
     nav = re.search(r'<nav class="nav-links">(.*?)</nav>', b, re.S)
     check(bool(nav) and 'href="/pricing"' in nav.group(1), f"{p} nav links to Pricing")
     check('href="/pricing" class="footer-sublink"' in b, f"{p} footer links to Pricing")
+    hc = re.findall(r'<script src="/?heycatch\.bundled\.js\?v=(\d+)" defer></script>', b)
+    check(len(hc) == 1, f"{p} loads HeyCatch once")
 
 # Every local file the pages reference resolves.
 refs = set()
@@ -120,6 +122,22 @@ for loc in re.findall(r"<loc>https://justglide.app([^<]*)</loc>", sm):
     s2, _, b2 = get(loc)
     r = re.search(r'<meta name="robots" content="([^"]+)"', b2)
     check(s2 == 200 and not (r and "noindex" in r.group(1)), f"sitemap {loc} is 200 and indexable")
+
+# HeyCatch: the 404 and invite pages load it too, every page agrees on one ?v=, and one-character
+# paths are short links that carry the campaign to the home page. /r is the invite page, never a short link.
+for extra in ["/about", "/r/TESTCODE"]:
+    _, _, b = get(extra)
+    check(len(re.findall(r'heycatch\.bundled\.js\?v=\d+" defer', b)) == 1, f"{extra} loads HeyCatch once")
+vers = {v for b in bodies.values() for v in re.findall(r'heycatch\.bundled\.js\?v=(\d+)', b)}
+check(len(vers) == 1, f"every page loads the same HeyCatch version (got {sorted(vers)})")
+st, _, _ = get("/heycatch.bundled.js", "HEAD")
+check(st == 200, f"/heycatch.bundled.js is served (got {st})")
+for c in ["a", "x", "z", "0", "9"]:
+    st, h, _ = get("/" + c)
+    loc = h.get("Location") or h.get("location") or ""
+    check(st == 302 and loc.endswith("/?utm_source=heycatch&utm_campaign=" + c), f"/{c} is a HeyCatch short link (got {st} {loc})")
+st, _, b = get("/r")
+check(st == 200 and "You have been invited to Glide" in b, f"/r is still the invite page, not a short link (got {st})")
 
 st, h, _ = get("/")
 for k in ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"]:
