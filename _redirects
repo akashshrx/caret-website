@@ -49,5 +49,9 @@
 /package-lock.json   /404.html  404!
 /test-privacy.js     /404.html  404!
 /Glide_macOS.dmg     /404.html  404!
+# Dot-folders hold tooling and agent notes (.tools/sitetest.py, .agents/AGENTS.md). Netlify does not
+# serve dot-folders today; these rules make that a promise instead of an assumption.
+/.tools/*            /404.html  404!
+/.agents/*           /404.html  404!
 
 /r/*  /r/index.html  200

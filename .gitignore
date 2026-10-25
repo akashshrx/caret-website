@@ -4,3 +4,6 @@ debug.js
 
 # Local Netlify folder
 .netlify
+
+# Created by the local Netlify preview (netlify dev); not part of the site.
+deno.lock

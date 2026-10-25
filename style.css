@@ -3718,3 +3718,90 @@ body.dark-mode .site-header .nav-links a:hover,
   width: min(94vw, 1040px, calc((100vh - 120px) * 16 / 9));
   max-width: none;
 }
+
+/* =========================================================
+   404 page (404.html, served by Netlify for any address that does not exist). The same sky, one
+   friendly line, the download right there, and a few ways back in. The plane bobs like the app's
+   cursor companion does at rest.
+   ========================================================= */
+.notfound {
+  min-height: calc(100vh - 300px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+.notfound-plane {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 1.75rem;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.28));
+  animation: notfound-bob 4.2s ease-in-out infinite;
+}
+@keyframes notfound-bob {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  50% { transform: translate(8px, -12px) rotate(3deg); }
+}
+.notfound-code {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+.notfound-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-sans) !important;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+.notfound-lede {
+  margin: 0 0 2.25rem;
+  max-width: 46ch;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 0.8rem + 1vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--text-subtle);
+}
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.notfound-actions .btn svg { flex-shrink: 0; }
+.notfound-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+.notfound-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-subtle);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.notfound-links a:hover,
+.notfound-links a:focus-visible { color: #ffffff; }
+@media (max-width: 480px) {
+  .notfound-actions { flex-direction: column; width: 100%; max-width: 340px; }
+  .notfound-actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notfound-plane { animation: none; }
+}

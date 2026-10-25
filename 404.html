@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Glide</title>
+  <meta name="description" content="This page could not be found. Glide is a voice-first assistant for Mac with free dictation built in.">
+  <meta name="robots" content="noindex">
+  <script src="/analytics.bundled.js?v=1"></script>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Figtree:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=81">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+</head>
+<body data-cursor-color="blue" class="faq-page notfound-page">
+
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="theme-switcher">
+    <button id="theme-btn-day" class="theme-btn active" title="Day Mode" aria-label="Day mode">
+      <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
+    <button id="theme-btn-night" class="theme-btn" title="Space Night Mode" aria-label="Night mode">
+      <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="6" />
+        <path d="M2.07 16.24A10 10 0 0 1 21.93 7.76" />
+        <path d="M2.07 16.24a10 10 0 0 0 19.86-8.48" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="grid-backdrop" aria-hidden="true">
+    <svg width="100%" height="100%">
+      <defs>
+        <pattern id="grid-pattern" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(18,18,16,0.025)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+    </svg>
+  </div>
+
+  <div class="vertical-guides" aria-hidden="true">
+    <div class="guide-line left"></div>
+    <div class="guide-line right"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <a href="/" class="logo" id="header-logo">
+        <img src="/logo_dark.png?v=59" alt="Glide Logo" width="24" height="24">
+        <span>Glide</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/#efficiency">How it works</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/community">Community</a>
+        <a href="/faq">FAQ</a>
+        <a href="/creator">Creators</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/download/mac" download="Glide.dmg" class="btn btn-primary btn-sm btn-download">Download</a>
+        <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+          <svg class="hamburger-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="close-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container" style="padding-top: 110px; padding-bottom: 60px;">
+    <section class="notfound" aria-labelledby="notfound-title">
+      <img class="notfound-plane" src="/logo_white.png?v=59" alt="" width="76" height="76">
+      <p class="notfound-code">Error 404 · Page not found</p>
+      <h1 class="notfound-title" id="notfound-title">This page has <span class="caveat-highlight">flown off</span></h1>
+      <p class="notfound-lede">The address may be mistyped, or the page has moved. Everything else is still here, and Glide is one click away.</p>
+      <div class="notfound-actions">
+        <a href="/download/mac" download="Glide.dmg" class="btn btn-primary btn-lg btn-download">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download Glide for Mac</span>
+        </a>
+        <a href="/" class="btn btn-secondary btn-lg"><span>Back to home</span></a>
+      </div>
+      <nav class="notfound-links" aria-label="Popular pages">
+        <a href="/pricing">Pricing</a>
+        <a href="/faq">FAQ</a>
+        <a href="/compare/">Compare</a>
+        <a href="/community">Community</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="dock-footer">
+    <div class="dock-container">
+      <div class="dock-text dock-text-left">
+        <span>Made with 🤍</span>
+        <span>GLIDE © <span id="footer-year">2026</span></span>
+        <span>ALL RIGHTS RESERVED</span>
+      </div>
+
+      <div class="dock-icon-wrapper">
+        <a href="/download/mac" download="Glide.dmg" class="btn-download" aria-label="Download Glide app">
+          <div class="dock-icon">
+            <img src="/logo_white.png?v=59" alt="Glide Logo" class="glide-dock-img" id="faq-dock-logo">
+          </div>
+        </a>
+      </div>
+
+      <div class="dock-text dock-text-right">
+        <a href="/faq" class="footer-sublink">FAQ</a>
+        <a href="/pricing" class="footer-sublink">Pricing</a>
+        <a href="/compare/" class="footer-sublink">Compare</a>
+        <a href="/privacy" class="footer-sublink">Terms of use</a>
+        <a href="/creator" class="footer-sublink">Creator Program</a>
+        <a href="/community" class="footer-sublink">Community</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="download-toast" class="download-toast">
+    <div class="toast-content">
+      <span class="toast-icon">✈️</span>
+      <div>
+        <strong>Download started</strong>
+        <p>Open the disk image, then drag Glide into Applications.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/sky.js?v=39"></script>
+  <script src="/ImprovedNoise.js?v=1"></script>
+  <script src="/faq.js?v=7"></script>
+  <script src="/mac-only.js?v=2" defer></script>
+</body>
+</html>
