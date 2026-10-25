@@ -136,8 +136,12 @@ for c in ["a", "x", "z", "0", "9"]:
     st, h, _ = get("/" + c)
     loc = h.get("Location") or h.get("location") or ""
     check(st == 302 and loc.endswith("/?utm_source=heycatch&utm_campaign=" + c), f"/{c} is a HeyCatch short link (got {st} {loc})")
-st, _, b = get("/r")
-check(st == 200 and "You have been invited to Glide" in b, f"/r is still the invite page, not a short link (got {st})")
+# Live Netlify adds the folder slash first (/r 301 to /r/); the local preview serves /r directly.
+st, h, b = get("/r")
+loc = h.get("Location") or h.get("location") or ""
+if st == 301 and loc.rstrip().endswith("/r/"):
+    st, _, b = get("/r/")
+check(st == 200 and "You have been invited to Glide" in b, f"/r is still the invite page, not a short link (got {st} {loc})")
 
 st, h, _ = get("/")
 for k in ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"]:
