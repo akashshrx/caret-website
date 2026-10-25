@@ -41,7 +41,7 @@ def check(cond, msg):
 
 PAGES = ["/", "/faq", "/creator", "/privacy", "/community", "/pricing", "/feature-request",
          "/compare/", "/compare/wispr-flow", "/compare/superwhisper", "/compare/willow", "/compare/lemon"]
-NOINDEX = {"/community", "/pricing", "/feature-request"}
+NOINDEX = {"/community", "/feature-request"}
 bodies = {}
 
 for p in PAGES:

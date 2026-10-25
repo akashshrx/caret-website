@@ -580,6 +580,17 @@
     justify-content: center;
   }
 
+  /* One quiet line under the hero buttons that answers "what does it cost to try" (2026-10-25). */
+  .hero-cta-note {
+    margin-top: 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--text-subtle);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+
   /* Features Grid Section */
   .features-section {
     width: 100%;

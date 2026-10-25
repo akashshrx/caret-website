@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing - Glide: Personal desktop assistants inside your Mac</title>
   <meta name="description" content="Glide pricing. Free to start, Pro at $20 per month, Ultra at $80 per month, 20% off yearly. Prices in USD, billed through Paddle, 14 day refund on any paid plan.">
-  <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://justglide.app/pricing">
 
   <!-- Open Graph / Facebook -->
@@ -28,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Figtree:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=81">
+  <link rel="stylesheet" href="style.css?v=82">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -183,6 +182,22 @@
       background: rgba(255, 255, 255, 0.1);
       margin: 1.35rem 0;
     }
+
+    /* Free plan value line (2026-10-25). Dictation is free on every plan; the comparison is Wispr Flow's
+       Pro, $15 a month or $12 billed yearly (checked 2026-10-18). */
+    .plan-callout {
+      margin: 1.1rem 0 0 0;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .plan-callout strong { color: #ffffff; font-weight: 700; }
 
     .plan-features {
       list-style: none;
@@ -414,6 +429,7 @@
           <li>8 agentic workflows / 20 days</li>
           <li>No credit card required</li>
         </ul>
+        <p class="plan-callout"><strong>Unlimited dictation, free.</strong> Wispr Flow charges $12 to $15 a month for that.</p>
         <p class="plan-note">Included with the app</p>
       </div>
 
