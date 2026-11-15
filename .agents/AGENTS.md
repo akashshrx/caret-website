@@ -8,6 +8,7 @@
   - White logo: `logo_white.png` (used in the dock footer layout).
 
 - **`privacy.html` section 3.5 "Product Analytics" MUST survive any edit to that page.** The shipped macOS app (build 401+) collects product analytics by default with no user-facing opt-out, so this section is the only place that is disclosed. It is queued and unpublished: the live site is frozen on the Aug 3 build because Netlify deploys are blocked on account credits, and everything on `main` publishes automatically the moment credits return. If you rewrite or regenerate `privacy.html`, carry 3.5 across verbatim and keep Data Security numbered 3.6. Do not soften it, and do not describe analytics as optional or as something users can switch off, because today they cannot.
+- **`privacy.html` section 3.3 MUST keep the paragraph naming TypeSafe.** Since 2026-11-15 the words of every spoken request go to TypeSafe, which decides what kind of request it is. That paragraph is the only place this processor is disclosed. If you rewrite or regenerate `privacy.html`, carry it across verbatim: it must keep saying that TypeSafe receives the text of the request only, with no audio, screenshot, or account or device identifier.
 
 ### Development Guidelines
 
